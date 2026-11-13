@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Fall 2025 Computer Networks lab that connects five routing blocks in Cisco Packet Tracer. The project combines a VLSM plan for 13 labeled LANs, route redistribution, two DHCP servers, NAT, and three extended ACL scenarios.">
+<meta name="theme-color" content="#006354">
+<title>Cisco Packet Topology | Computer Networks Lab</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav class="container nav-inner" aria-label="Main navigation">
+<a class="brand" href="#top"><span class="brand-logo" aria-hidden="true">CN</span> Cisco Packet Topology</a>
+<ul id="nav-links" class="nav-links"><li><a href="#links">Links</a></li><li><a href="#overview">Overview</a></li><li><a href="#addressing">VLSM</a></li><li><a href="#routing">Routing</a></li><li><a href="#services">Services</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#build-specifications">Builds</a></li><li><a href="#run">Open Lab</a></li></ul>
+<button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+<button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">☾</button>
+</nav></header>
+<main id="main">
+<div class="hero"><div class="container">
+<span class="eyebrow">Computer Networks · CL-3001 · Fall 2025</span>
+<h1>Cisco Packet Topology</h1>
+<p class="lead">A Fall 2025 Computer Networks lab that connects five routing blocks in Cisco Packet Tracer. The project combines a VLSM plan for 13 labeled LANs, route redistribution, two DHCP servers, NAT, and three extended ACL scenarios.</p>
+<div class="badges project-badges"><a href="packet-tracer/README.md"><img src="assets/badges/packet-tracer.svg" alt="Packet Tracer 8.2.2+" height="30"></a><a href="#addressing"><img src="assets/badges/addressing.svg" alt="IPv4 13 LANs" height="30"></a><a href="#routing"><img src="assets/badges/routing.svg" alt="Routing 5 blocks" height="30"></a><a href="#services"><img src="assets/badges/services.svg" alt="Services DHCP / NAT / ACL" height="30"></a><a href="#screenshots"><img src="assets/badges/gallery.svg" alt="Gallery 24 captures" height="30"></a><a href="packet-tracer/campus-network-dhcp-acl-nat.pkt" download><img src="assets/badges/download.svg" alt="Download Packet Tracer lab" height="30"></a></div>
+<div class="cta"><a class="btn btn-primary" href="packet-tracer/campus-network-dhcp-acl-nat.pkt" download>Download topology</a><a class="btn btn-ghost" href="#run">Open the lab</a><a class="btn btn-ghost" href="https://github.com/rohaan2802/CiscoPacket_Topology">View on GitHub</a></div>
+<div class="stats"><div class="stat"><b>5</b><span>Routing blocks</span></div><div class="stat"><b>13</b><span>Labeled LANs</span></div><div class="stat"><b>1</b><span>Main Packet Tracer build</span></div></div>
+</div></div>
+<section id="links"><div class="container">
+<h2>Live Links</h2>
+<div class="grid"><a class="card link-card" href="https://github.com/rohaan2802/CiscoPacket_Topology"><span><strong>Repository</strong><small>https://github.com/rohaan2802/CiscoPacket_Topology</small></span></a><a class="card link-card" href="index.html"><span><strong>Website (GitHub Pages)</strong><small>https://rohaan2802.github.io/CiscoPacket_Topology/</small></span></a><a class="card link-card" href="packet-tracer/campus-network-dhcp-acl-nat.pkt" download><span><strong>Main lab download</strong><small>campus-network-dhcp-acl-nat.pkt</small></span></a></div>
+</div></section><section id="overview"><div class="container">
+<h2>Overview</h2>
+<p class="sub">A Fall 2025 Computer Networks lab that connects five routing blocks in Cisco Packet Tracer. The project combines a VLSM plan for 13 labeled LANs, route redistribution, two DHCP servers, NAT, and three extended ACL scenarios.</p><a href="assets/diagrams/reference-topology.png"><img class="project-topology" src="assets/diagrams/reference-topology.png" alt="Reference topology showing the five routing blocks" width="1437" height="780"></a>
+</div></section><section id="contents"><div class="container">
+<h2>What&#x27;s Inside</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Project resources"><table><thead><tr><th scope="col">Resource</th><th scope="col">File</th></tr></thead><tbody>
+<tr><th scope="row">Main campus lab</th><td><a href="packet-tracer/campus-network-dhcp-acl-nat.pkt">campus-network-dhcp-acl-nat.pkt</a></td></tr>
+<tr><th scope="row">Build descriptions</th><td><a href="packet-tracer/README.md">README.md</a></td></tr>
+<tr><th scope="row">Project brief</th><td><a href="docs/coursework/project-brief.pdf">project-brief.pdf</a></td></tr>
+<tr><th scope="row">Evaluation rubric</th><td><a href="docs/coursework/project-rubric.pdf">project-rubric.pdf</a></td></tr>
+<tr><th scope="row">Original IP address sheet</th><td><a href="docs/coursework/project-ip-addresses.pdf">project-ip-addresses.pdf</a></td></tr>
+<tr><th scope="row">Assignment inputs</th><td><a href="docs/addressing/assignment.md">assignment.md</a></td></tr>
+<tr><th scope="row">Subnet plan (Word)</th><td><a href="docs/addressing/subnet-plan.docx">subnet-plan.docx</a></td></tr>
+<tr><th scope="row">Subnet plan (CSV)</th><td><a href="docs/addressing/subnets.csv">subnets.csv</a></td></tr>
+<tr><th scope="row">Reference topology</th><td><a href="assets/diagrams/reference-topology.png">reference-topology.png</a></td></tr>
+<tr><th scope="row">VLSM diagram (SVG)</th><td><a href="assets/diagrams/vlsm-tree.svg">vlsm-tree.svg</a></td></tr>
+<tr><th scope="row">VLSM diagram (PNG)</th><td><a href="assets/diagrams/vlsm-tree.png">vlsm-tree.png</a></td></tr>
+<tr><th scope="row">Detailed address map</th><td><a href="assets/diagrams/address-map.png">address-map.png</a></td></tr>
+<tr><th scope="row">Original CLI notes</th><td><a href="docs/verification/original-cli-notes.txt">original-cli-notes.txt</a></td></tr>
+<tr><th scope="row">File provenance</th><td><a href="docs/source-inventory.md">source-inventory.md</a></td></tr>
+</tbody></table></div>
+</div></section><section id="addressing"><div class="container">
+<h2>Addressing and VLSM</h2>
+<p>The assigned address 39.54.43.32/8 belongs to 39.0.0.0/8. The plan allocates the largest host requirements first. Each subnet has at least 2^h − 2 usable addresses for h host bits. For example, Network I needs 8 usable addresses and gets 39.5.206.0/28 with 14 usable. This table covers the labeled LANs. Transit links and server segments are documented in the address map.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Labeled LAN allocations"><table><thead><tr><th scope="col">Net</th><th scope="col">Network Address</th><th scope="col">Prefix</th><th scope="col">Mask</th><th scope="col">1st Usable</th><th scope="col">Last Usable</th><th scope="col">Broadcast</th><th scope="col">Req Hosts</th><th scope="col">Max Hosts</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>39.0.0.0</td><td>/15</td><td>255.254.0.0</td><td>39.0.0.1</td><td>39.1.255.254</td><td>39.1.255.255</td><td>112032</td><td>131070</td></tr>
+<tr><th scope="row">F</th><td>39.2.0.0</td><td>/15</td><td>255.254.0.0</td><td>39.2.0.1</td><td>39.3.255.254</td><td>39.3.255.255</td><td>111176</td><td>131070</td></tr>
+<tr><th scope="row">E</th><td>39.4.0.0</td><td>/16</td><td>255.255.0.0</td><td>39.4.0.1</td><td>39.4.255.254</td><td>39.4.255.255</td><td>54856</td><td>65534</td></tr>
+<tr><th scope="row">B</th><td>39.5.0.0</td><td>/18</td><td>255.255.192.0</td><td>39.5.0.1</td><td>39.5.63.254</td><td>39.5.63.255</td><td>13074</td><td>16382</td></tr>
+<tr><th scope="row">L</th><td>39.5.64.0</td><td>/18</td><td>255.255.192.0</td><td>39.5.64.1</td><td>39.5.127.254</td><td>39.5.127.255</td><td>10832</td><td>16382</td></tr>
+<tr><th scope="row">M</th><td>39.5.128.0</td><td>/19</td><td>255.255.224.0</td><td>39.5.128.1</td><td>39.5.159.254</td><td>39.5.159.255</td><td>6363</td><td>8190</td></tr>
+<tr><th scope="row">C</th><td>39.5.160.0</td><td>/20</td><td>255.255.240.0</td><td>39.5.160.1</td><td>39.5.175.254</td><td>39.5.175.255</td><td>2832</td><td>4094</td></tr>
+<tr><th scope="row">D</th><td>39.5.176.0</td><td>/21</td><td>255.255.248.0</td><td>39.5.176.1</td><td>39.5.183.254</td><td>39.5.183.255</td><td>1758</td><td>2046</td></tr>
+<tr><th scope="row">G</th><td>39.5.184.0</td><td>/21</td><td>255.255.248.0</td><td>39.5.184.1</td><td>39.5.191.254</td><td>39.5.191.255</td><td>1331</td><td>2046</td></tr>
+<tr><th scope="row">N</th><td>39.5.192.0</td><td>/21</td><td>255.255.248.0</td><td>39.5.192.1</td><td>39.5.199.254</td><td>39.5.199.255</td><td>1070</td><td>2046</td></tr>
+<tr><th scope="row">H</th><td>39.5.200.0</td><td>/22</td><td>255.255.252.0</td><td>39.5.200.1</td><td>39.5.203.254</td><td>39.5.203.255</td><td>744</td><td>1022</td></tr>
+<tr><th scope="row">J</th><td>39.5.204.0</td><td>/23</td><td>255.255.254.0</td><td>39.5.204.1</td><td>39.5.205.254</td><td>39.5.205.255</td><td>356</td><td>510</td></tr>
+<tr><th scope="row">I</th><td>39.5.206.0</td><td>/28</td><td>255.255.255.240</td><td>39.5.206.1</td><td>39.5.206.14</td><td>39.5.206.15</td><td>8</td><td>14</td></tr>
+</tbody></table></div><p class="section-links"><a href="docs/addressing/subnets.csv">Download subnet CSV</a> · <a href="assets/diagrams/address-map.png">Open detailed address map</a></p>
+</div></section><section id="routing"><div class="container">
+<h2>Routing and Redistribution</h2>
+<p>The assignment places OSPF, EIGRP, and RIP in separate routing blocks. Border routers exchange routes between these blocks. Check routes and traffic in both directions across each boundary. The original Router 1 example uses OSPF process 1 and the EIGRP seed metric 10000 100 255 1 1500.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Routing protocol map"><table><thead><tr><th scope="col">Block</th><th scope="col">Routing protocol</th><th scope="col">DHCP source</th></tr></thead><tbody>
+<tr><th scope="row">Upper left</th><td>OSPF area 1</td><td>DHCP 2</td></tr>
+<tr><th scope="row">Upper middle</th><td>EIGRP AS 11</td><td>DHCP 2</td></tr>
+<tr><th scope="row">Upper right</th><td>RIP</td><td>DHCP 2</td></tr>
+<tr><th scope="row">Lower left</th><td>RIP</td><td>DHCP 1</td></tr>
+<tr><th scope="row">Lower right</th><td>OSPF area 2</td><td>DHCP 1</td></tr>
+</tbody></table></div><h3>Redistribution boundaries</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Redistribution routers"><table><thead><tr><th scope="col">Router</th><th scope="col">Side one</th><th scope="col">Side two</th></tr></thead><tbody>
+<tr><th scope="row">Router 1</th><td>OSPF area 1</td><td>EIGRP 11</td></tr>
+<tr><th scope="row">Router 2</th><td>EIGRP 11</td><td>RIP</td></tr>
+<tr><th scope="row">Router 3</th><td>OSPF area 1</td><td>RIP</td></tr>
+<tr><th scope="row">Router 4</th><td>OSPF area 1</td><td>OSPF area 2</td></tr>
+</tbody></table></div>
+</div></section><section id="services"><div class="container">
+<h2>DHCP, NAT and Access Controls</h2>
+<p>DHCP 2 serves the upper row from the EIGRP block, while DHCP 1 serves the lower RIP and OSPF area 2 blocks. The original notes list relay targets 39.5.208.62 and 39.5.209.42. Verify the target and gateway for each client LAN in the selected build. Network G uses Router 10 for NAT. The assigned translation address in the coursework notes is 100.91.210.19.</p><p>The lab brief treats the Web, Data, and TFTP servers as target hosts. The notes show inbound FastEthernet ACL examples with a targeted deny followed by a permit for other IP traffic. Use an allowed source as a control and inspect the matched rule counter.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Extended ACL scenarios"><table><thead><tr><th scope="col">ACL</th><th scope="col">Router in notes</th><th scope="col">Denied source</th><th scope="col">Destination</th></tr></thead><tbody>
+<tr><th scope="row">103</th><td>Router 0</td><td>Network A / 39.0.0.0/15</td><td>TFTP / 39.5.209.10</td></tr>
+<tr><th scope="row">102</th><td>Router 2</td><td>Network E PC / 39.4.0.2</td><td>Data / 39.5.208.74</td></tr>
+<tr><th scope="row">101</th><td>Router 19</td><td>Network L PC / 39.5.64.10</td><td>Web / 39.5.206.30</td></tr>
+</tbody></table></div>
+</div></section><section id="build-specifications"><div class="container"><h2>Packet Tracer Build Specifications</h2><p>The main build has 82 devices and 79 links, route redistribution, ACLs 101–103, Network G NAT and both DHCP servers enabled with 13 named LAN pools. Saved configuration identifies it as the most complete of the three. Live rubric checks remain outstanding.</p><div class="grid"><article class="card"><h3>Main lab</h3><p><code>campus-network-dhcp-acl-nat.pkt</code></p><p>82 devices · 79 links</p><p>Redistribution, ACLs 101–103, Network G NAT, and both DHCP servers enabled with 13 named LAN pools.</p></article><article class="card"><h3>Pre-DHCP snapshot</h3><p><a href="packet-tracer/history/routing-acl-nat-before-dhcp.pkt" download><code>routing-acl-nat-before-dhcp.pkt</code></a></p><p>82 devices · 79 links</p><p>Mutual redistribution, ACLs 101–103 and Network G NAT. Both DHCP servers disabled. Router25 uses a RIP-to-EIGRP seed delay of 10 rather than 0.</p></article><article class="card"><h3>Early submission snapshot</h3><p><a href="packet-tracer/history/submission-routing-and-nat-draft.pkt" download><code>submission-routing-and-nat-draft.pkt</code></a></p><p>78 devices · 69 links</p><p>Earlier submission ZIP snapshot. OSPF, EIGRP, RIP and Network G NAT are present. Four boundary routers, mutual redistribution, ACLs 101–103 and enabled DHCP are absent.</p></article></div><p>Both earlier builds are available in the repository history folder. <a href="docs/verification/build-comparison.md">Read the configuration comparison</a>.</p></div></section>
+<section id="lab-download"><div class="container"><h2>Lab Download</h2><p><a href="packet-tracer/campus-network-dhcp-acl-nat.pkt" download>Download campus-network-dhcp-acl-nat.pkt</a></p></div></section><section id="screenshots"><div class="container">
+<h2>Screenshots</h2>
+<p class="sub">24 captures from the reference topology, subnet plan, original notes, and coursework. Open a capture to read its caption, zoom in, or swipe to the next image.</p><div id="gallery-controls" class="gallery-controls" hidden><label class="search"><span class="sr-only">Search screenshots</span><input type="search" id="gallery-search" placeholder="Search screenshots"></label><div class="gallery-filters" role="group" aria-label="Screenshot categories"><button class="chip" type="button" data-filter="all" aria-pressed="true">All</button><button class="chip" type="button" data-filter="topology" aria-pressed="false">Topology</button><button class="chip" type="button" data-filter="addressing" aria-pressed="false">VLSM</button><button class="chip" type="button" data-filter="routing" aria-pressed="false">Routing</button><button class="chip" type="button" data-filter="services" aria-pressed="false">Services</button><button class="chip" type="button" data-filter="coursework" aria-pressed="false">Coursework</button></div><p id="gallery-count" role="status"></p></div><div class="site-gallery">
+<figure class="card" data-category="topology"><a href="assets/screenshots/01-reference-topology.png" data-title="Complete reference topology" aria-label="Enlarge: Complete reference topology"><img src="assets/thumbs/01-reference-topology.webp" width="960" height="600" loading="lazy" decoding="async" alt="Complete reference topology"></a><figcaption><strong>Complete reference topology</strong><p>The supplied topology shows the five routing blocks and shared routers.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/02-ospf-area-1.png" data-title="OSPF area 1 block" aria-label="Enlarge: OSPF area 1 block"><img src="assets/thumbs/02-ospf-area-1.webp" width="960" height="600" loading="lazy" decoding="async" alt="OSPF area 1 block"></a><figcaption><strong>OSPF area 1 block</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/03-eigrp-11.png" data-title="EIGRP AS 11 block" aria-label="Enlarge: EIGRP AS 11 block"><img src="assets/thumbs/03-eigrp-11.webp" width="960" height="600" loading="lazy" decoding="async" alt="EIGRP AS 11 block"></a><figcaption><strong>EIGRP AS 11 block</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/04-upper-rip.png" data-title="Upper RIP block" aria-label="Enlarge: Upper RIP block"><img src="assets/thumbs/04-upper-rip.webp" width="960" height="600" loading="lazy" decoding="async" alt="Upper RIP block"></a><figcaption><strong>Upper RIP block</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/05-lower-rip.png" data-title="Lower RIP block" aria-label="Enlarge: Lower RIP block"><img src="assets/thumbs/05-lower-rip.webp" width="960" height="600" loading="lazy" decoding="async" alt="Lower RIP block"></a><figcaption><strong>Lower RIP block</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/06-ospf-area-2.png" data-title="OSPF area 2 block" aria-label="Enlarge: OSPF area 2 block"><img src="assets/thumbs/06-ospf-area-2.webp" width="960" height="600" loading="lazy" decoding="async" alt="OSPF area 2 block"></a><figcaption><strong>OSPF area 2 block</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="topology"><a href="assets/screenshots/07-routing-boundaries.png" data-title="Routing boundaries across the top row" aria-label="Enlarge: Routing boundaries across the top row"><img src="assets/thumbs/07-routing-boundaries.webp" width="960" height="600" loading="lazy" decoding="async" alt="Routing boundaries across the top row"></a><figcaption><strong>Routing boundaries across the top row</strong><p>Enlarged detail of the supplied reference topology.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/08-vlsm-tree.png" data-title="VLSM allocation tree" aria-label="Enlarge: VLSM allocation tree"><img src="assets/thumbs/08-vlsm-tree.webp" width="960" height="600" loading="lazy" decoding="async" alt="VLSM allocation tree"></a><figcaption><strong>VLSM allocation tree</strong><p>Original project diagram shown in full within the frame.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/09-address-map.png" data-title="LAN, WAN and server address map" aria-label="Enlarge: LAN, WAN and server address map"><img src="assets/thumbs/09-address-map.webp" width="960" height="600" loading="lazy" decoding="async" alt="LAN, WAN and server address map"></a><figcaption><strong>LAN, WAN and server address map</strong><p>Original project diagram shown in full within the frame.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/10-large-lans.png" data-title="Larger labeled LANs" aria-label="Enlarge: Larger labeled LANs"><img src="assets/thumbs/10-large-lans.webp" width="960" height="600" loading="lazy" decoding="async" alt="Larger labeled LANs"></a><figcaption><strong>Larger labeled LANs</strong><p>Address and capacity values from the original subnet plan.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/11-middle-lans.png" data-title="Mid-size labeled LANs" aria-label="Enlarge: Mid-size labeled LANs"><img src="assets/thumbs/11-middle-lans.webp" width="960" height="600" loading="lazy" decoding="async" alt="Mid-size labeled LANs"></a><figcaption><strong>Mid-size labeled LANs</strong><p>Address and capacity values from the original subnet plan.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/12-small-lans.png" data-title="Smaller labeled LANs" aria-label="Enlarge: Smaller labeled LANs"><img src="assets/thumbs/12-small-lans.webp" width="960" height="600" loading="lazy" decoding="async" alt="Smaller labeled LANs"></a><figcaption><strong>Smaller labeled LANs</strong><p>Address and capacity values from the original subnet plan.</p></figcaption></figure>
+<figure class="card" data-category="addressing"><a href="assets/screenshots/13-vlsm-example.png" data-title="VLSM calculation for Network I" aria-label="Enlarge: VLSM calculation for Network I"><img src="assets/thumbs/13-vlsm-example.webp" width="960" height="600" loading="lazy" decoding="async" alt="VLSM calculation for Network I"></a><figcaption><strong>VLSM calculation for Network I</strong><p>The 8-host requirement fits in a /28. The next free block begins at 39.5.206.16.</p></figcaption></figure>
+<figure class="card" data-category="routing"><a href="assets/screenshots/14-domains.png" data-title="Routing protocol map" aria-label="Enlarge: Routing protocol map"><img src="assets/thumbs/14-domains.webp" width="960" height="600" loading="lazy" decoding="async" alt="Routing protocol map"></a><figcaption><strong>Routing protocol map</strong><p>Protocol placement specified by the lab brief.</p></figcaption></figure>
+<figure class="card" data-category="routing"><a href="assets/screenshots/15-redistribution.png" data-title="Redistribution boundary routers" aria-label="Enlarge: Redistribution boundary routers"><img src="assets/thumbs/15-redistribution.webp" width="960" height="600" loading="lazy" decoding="async" alt="Redistribution boundary routers"></a><figcaption><strong>Redistribution boundary routers</strong><p>Routing boundaries from the saved configuration.</p></figcaption></figure>
+<figure class="card" data-category="routing"><a href="assets/screenshots/16-routing-checks.png" data-title="Routing verification commands" aria-label="Enlarge: Routing verification commands"><img src="assets/thumbs/16-routing-checks.webp" width="960" height="600" loading="lazy" decoding="async" alt="Routing verification commands"></a><figcaption><strong>Routing verification commands</strong><p>Command reference from the project notes.</p></figcaption></figure>
+<figure class="card" data-category="services"><a href="assets/screenshots/17-dhcp.png" data-title="DHCP placement and relay checks" aria-label="Enlarge: DHCP placement and relay checks"><img src="assets/thumbs/17-dhcp.webp" width="960" height="600" loading="lazy" decoding="async" alt="DHCP placement and relay checks"></a><figcaption><strong>DHCP placement and relay checks</strong><p>The coursework splits client allocation by row. Check helper placement on the selected build.</p></figcaption></figure>
+<figure class="card" data-category="services"><a href="assets/screenshots/18-nat.png" data-title="Network G NAT path" aria-label="Enlarge: Network G NAT path"><img src="assets/thumbs/18-nat.webp" width="960" height="600" loading="lazy" decoding="async" alt="Network G NAT path"></a><figcaption><strong>Network G NAT path</strong><p>Saved NAT settings for Network G, plus the command for checking live translations.</p></figcaption></figure>
+<figure class="card" data-category="services"><a href="assets/screenshots/19-acl-103.png" data-title="ACL 103 for the TFTP host" aria-label="Enlarge: ACL 103 for the TFTP host"><img src="assets/thumbs/19-acl-103.webp" width="960" height="600" loading="lazy" decoding="async" alt="ACL 103 for the TFTP host"></a><figcaption><strong>ACL 103 for the TFTP host</strong><p>Example from the original notes for Router 0. The last rule permits other IP traffic.</p></figcaption></figure>
+<figure class="card" data-category="services"><a href="assets/screenshots/20-acl-102.png" data-title="ACL 102 for the Data host" aria-label="Enlarge: ACL 102 for the Data host"><img src="assets/thumbs/20-acl-102.webp" width="960" height="600" loading="lazy" decoding="async" alt="ACL 102 for the Data host"></a><figcaption><strong>ACL 102 for the Data host</strong><p>Example from the original notes for Router 2. The last rule permits other IP traffic.</p></figcaption></figure>
+<figure class="card" data-category="services"><a href="assets/screenshots/21-acl-101.png" data-title="ACL 101 for the Web host" aria-label="Enlarge: ACL 101 for the Web host"><img src="assets/thumbs/21-acl-101.webp" width="960" height="600" loading="lazy" decoding="async" alt="ACL 101 for the Web host"></a><figcaption><strong>ACL 101 for the Web host</strong><p>Example from the original notes for Router 19. The last rule permits other IP traffic.</p></figcaption></figure>
+<figure class="card" data-category="coursework"><a href="assets/screenshots/22-project-brief.png" data-title="Project brief and routing requirements" aria-label="Enlarge: Project brief and routing requirements"><img src="assets/thumbs/22-project-brief.webp" width="960" height="600" loading="lazy" decoding="async" alt="Project brief and routing requirements"></a><figcaption><strong>Project brief and routing requirements</strong><p>Summary of the supplied course document. Open the source PDF for the full text.</p></figcaption></figure>
+<figure class="card" data-category="coursework"><a href="assets/screenshots/23-evaluation-rubric.png" data-title="Evaluation rubric" aria-label="Enlarge: Evaluation rubric"><img src="assets/thumbs/23-evaluation-rubric.webp" width="960" height="600" loading="lazy" decoding="async" alt="Evaluation rubric"></a><figcaption><strong>Evaluation rubric</strong><p>Summary of the supplied course document. Open the source PDF for the full text.</p></figcaption></figure>
+<figure class="card" data-category="coursework"><a href="assets/screenshots/24-packet-tracer-builds.png" data-title="Packet Tracer build inventory" aria-label="Enlarge: Packet Tracer build inventory"><img src="assets/thumbs/24-packet-tracer-builds.webp" width="960" height="600" loading="lazy" decoding="async" alt="Packet Tracer build inventory"></a><figcaption><strong>Packet Tracer build inventory</strong><p>Main download and two historical snapshots compared by role.</p></figcaption></figure>
+</div>
+</div></section><section id="structure"><div class="container">
+<h2>Folder Structure</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-label">Repository layout</span><button type="button" class="copy" hidden>Copy</button></div><pre class="code-sample" tabindex="0"><code>CiscoPacket_Topology/
+├── packet-tracer/         Main campus lab, build guide, and history/
+├── docs/
+│   ├── addressing/        Assignment row, subnet CSV, original Word plan
+│   ├── coursework/        Fall 2025 brief and evaluation rubric
+│   ├── verification/       Original IOS command notes
+│   └── source-inventory.md
+├── assets/
+│   ├── diagrams/           Reference topology and addressing diagrams
+│   ├── screenshots/        24 consistent project captures
+│   ├── badges/             Local badges for the README and webpage
+│   ├── css/
+│   └── js/
+├── index.html              GitHub Pages entry point
+└── README.md</code></pre></div>
+</div></section><section id="run"><div class="container">
+<h2>Open the Lab</h2>
+<ol><li>Use Cisco Packet Tracer 8.2.2 or later, as required by the project brief.</li><li>Open campus-network-dhcp-acl-nat.pkt first. The two older builds are cataloged in Build Specifications.</li><li>Allow initial link and protocol convergence in Realtime mode. Inspect interfaces and local routes before testing a remote path.</li><li>Test one item at a time. Use Simulation mode to follow a failing packet, and keep a separate copy if you change settings.</li></ol><p><a class="btn btn-primary" href="packet-tracer/campus-network-dhcp-acl-nat.pkt" download>Download main topology</a></p>
+</div></section><section id="walkthrough"><div class="container"><h2>Network Walkthrough</h2><div class="grid"><article class="card"><h3>Addressing a host</h3><p>The 13 labeled LANs use masks from /15 through /28. For a LAN with a static host, choose an unused address in its usable range and use the attached router interface as its gateway. The original addressing plan gives Router0–Server0 as a separate /30 example: router 39.5.206.17, server 39.5.206.18, broadcast 39.5.206.19.</p></article><article class="card"><h3>Tracing a route between blocks</h3><p>Look for local routes first, then check a remote LAN prefix at the boundary. The saved configuration uses Router24 for OSPF/EIGRP, Router25 for EIGRP/RIP, and Router26 for OSPF/RIP. Router27 connects OSPF area 1 to area 0, and Router20 connects area 2 to area 0.</p></article><article class="card"><h3>Following a DHCP request</h3><p>Start on the client-facing interface. Check the relay address, the route to the DHCP server, and the pool for that LAN. Compare the lease address, mask, and gateway with the VLSM table. The saved build has 13 named LAN pools across DHCP 1 and DHCP 2.</p></article><article class="card"><h3>Checking the Network G NAT path</h3><p>Network G uses 39.5.184.0/21. The saved build uses 39.5.184.1 as its gateway and 100.91.210.19 as its NAT pool address. Generate traffic across the inside and outside interfaces, then inspect translations while traffic is active. The NAT configuration is on Router5 in this build. The rubric names Router10.</p></article><article class="card"><h3>Proving an ACL is doing the blocking</h3><p>Test the documented denied pair and an allowed source to the same destination. Check that the deny rule counter increases for the first test. An unreachable server alone cannot distinguish an ACL deny from a routing problem.</p></article><article class="card"><h3>Reading the project evidence</h3><p>The reference topology and address maps show the intended design. The build comparison records findings from saved configurations. Live adjacency, lease renewal, translation and allow/deny results still need to be recorded in Packet Tracer.</p></article></div><p class="section-links"><a href="docs/verification/build-comparison.md">Saved build comparison</a> · <a href="docs/verification/original-cli-notes.txt">Original IOS notes</a></p></div></section>
+<section id="verification"><div class="container">
+<h2>Verification Checklist</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="IOS verification checklist"><table><thead><tr><th scope="col">Check</th><th scope="col">Command</th><th scope="col">Expected observation</th></tr></thead><tbody>
+<tr><th scope="row">Interfaces</th><td>show ip interface brief</td><td>Confirm intended links have addresses and are up.</td></tr>
+<tr><th scope="row">OSPF</th><td>show ip ospf neighbor</td><td>Check adjacencies inside the assigned domain.</td></tr>
+<tr><th scope="row">EIGRP</th><td>show ip eigrp neighbors</td><td>Check AS 11 neighbors on relevant links.</td></tr>
+<tr><th scope="row">RIP</th><td>show ip rip database</td><td>Check learned prefixes and compare with the route table.</td></tr>
+<tr><th scope="row">Redistribution</th><td>show ip protocols / show ip route</td><td>Check a remote LAN prefix in each direction, then test reachability.</td></tr>
+<tr><th scope="row">DHCP relay</th><td>ipconfig</td><td>Renew or request a lease and compare the IP, mask, and gateway with the subnet plan.</td></tr>
+<tr><th scope="row">NAT</th><td>show ip nat translations</td><td>Generate traffic from Network G and check for a matching translation on Router 10.</td></tr>
+<tr><th scope="row">ACLs</th><td>show access-lists</td><td>Try each documented deny pair, then an allowed control pair. Check the relevant counters.</td></tr>
+</tbody></table></div><p><a href="docs/verification/lab-checklist.md">Open the step-by-step lab checks</a></p><p>The table lists expected observations for a live Packet Tracer session. The supplied captures document the design and verification commands.</p>
+</div></section><section id="about"><div class="container"><h2>About the Author</h2><p>I’m Mohammad Rohaan, a computer science student and the author of this Fall 2025 Computer Networks project (CL-3001, Section E). I used Cisco Packet Tracer to work through subnet planning, routing between protocol domains, and verification of DHCP, NAT, and access policies.</p><p><a href="https://github.com/rohaan2802">Mohammad Rohaan on GitHub</a></p><p>The brief, reference topology, and rubric are the supplied course materials.</p></div></section></main><footer class="site-footer"><div class="container"><a href="https://github.com/rohaan2802/CiscoPacket_Topology">Project source</a></div></footer>
+<a class="btn btn-primary back-top" href="#top" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+<dialog class="lightbox-native" aria-labelledby="image-title">
+  <div class="lightbox-bar">
+    <strong id="image-title">Screenshot</strong>
+    <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close screenshot">×</button></form>
+  </div>
+  <p id="image-caption" class="viewer-caption"></p>
+  <div class="capture-viewport" tabindex="0" role="region" aria-label="Screenshot detail" aria-describedby="image-caption"><img alt="" width="1440" height="900"></div>
+  <div class="lightbox-controls">
+    <button type="button" class="chip" id="previous-image">← Previous</button>
+    <span id="image-position" aria-live="polite"></span>
+    <button type="button" class="chip" id="next-image">Next →</button>
+    <button type="button" class="chip" id="image-zoom" aria-pressed="false">Zoom in</button><a id="image-original" target="_blank" rel="noopener">Full image</a>
+  </div>
+</dialog>
+</body>
+</html>

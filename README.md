@@ -1,348 +1,377 @@
+<div align="center">
+
 # Cisco Packet Topology
 
-Computer Networks capstone in **Cisco Packet Tracer**: a multi-site lab on addressing plan **39.x.x.x** with **OSPF**, **EIGRP**, **RIP**, mutual redistribution, **NAT**, extended **ACLs**, and **DHCP relay** (`ip helper-address`). Packet Tracer binaries, VLSM PDFs, topology art, and a command checklist (`qwerty.txt`) live under `CNET_PROJECT/` with file prefix **E_22I-2327**.
+**Multi-protocol routing, VLSM, and network services in Cisco Packet Tracer**
+
+Computer Networks · CL-3001 · Fall 2025
+
+[![Packet Tracer 8.2.2+](assets/badges/packet-tracer.svg)](packet-tracer/README.md)
+[![IPv4 13 LANs](assets/badges/addressing.svg)](#addressing-and-vlsm)
+[![Routing 5 blocks](assets/badges/routing.svg)](#routing-and-redistribution)
+[![Services DHCP / NAT / ACL](assets/badges/services.svg)](#dhcp-nat-and-access-controls)
+[![Gallery 24 captures](assets/badges/gallery.svg)](#screenshots)
+[![Download Packet Tracer lab](assets/badges/download.svg)](https://github.com/rohaan2802/CiscoPacket_Topology/raw/refs/heads/main/packet-tracer/campus-network-dhcp-acl-nat.pkt)
+
+</div>
 
 ---
 
-## Table of contents
-
-1. [Problem and context](#problem-and-context)
-2. [Features](#features)
-3. [Architecture](#architecture)
-4. [IP plan and ACL map (39.x)](#ip-plan-and-acl-map-39x)
-5. [All commands from `qwerty.txt`](#all-commands-from-qwertytxt)
-6. [File-by-file](#file-by-file)
-7. [Inputs and outputs](#inputs-and-outputs)
-8. [Tech stack](#tech-stack)
-9. [Repository structure](#repository-structure)
-10. [Build and run](#build-and-run)
-11. [Usage](#usage)
-12. [Constants](#constants)
-13. [Limitations](#limitations)
-14. [Extending](#extending)
-15. [Author](#author)
-
----
-
-## Problem and context
-
-The CNET project (see `Project Description.pdf`, `Project_Rubric.pdf`, `Net.docx`) asks for an enterprise-style Packet Tracer topology: several LANs (named **Network A, E, L**, … in the ACL notes), shared servers (TFTP, data, web), VLSM addressing, and **more than one IGP**. Border routers must **redistribute** so sites using OSPF still reach EIGRP (and RIP) prefixes. Security is demonstrated with **extended ACLs** that deny specific client→server pairs while permitting the rest. Hosts get addresses via DHCP, so LAN interfaces need **`ip helper-address`** pointing at the DHCP server.
-
-`qwerty.txt` is the viva/demo script: what to type on routers and PCs, plus the exact ACL and helper examples the topology is expected to contain.
-
----
+## Live Links
+
+| What | Link |
+| --- | --- |
+| Repository | [https://github.com/rohaan2802/CiscoPacket_Topology](https://github.com/rohaan2802/CiscoPacket_Topology) |
+| Website (GitHub Pages) | [https://rohaan2802.github.io/CiscoPacket_Topology/](https://rohaan2802.github.io/CiscoPacket_Topology/) |
+| Main lab download | [https://github.com/rohaan2802/CiscoPacket_Topology/raw/refs/heads/main/packet-tracer/campus-network-dhcp-acl-nat.pkt](https://github.com/rohaan2802/CiscoPacket_Topology/raw/refs/heads/main/packet-tracer/campus-network-dhcp-acl-nat.pkt) |
+
+The Pages URL becomes available after deployment.
+
+## Table of Contents
+
+1. [Live Links](#live-links)
+2. [Overview](#overview)
+3. [What's Inside](#whats-inside)
+4. [Addressing and VLSM](#addressing-and-vlsm)
+5. [Routing and Redistribution](#routing-and-redistribution)
+6. [DHCP NAT and Access Controls](#dhcp-nat-and-access-controls)
+7. [Packet Tracer Build Specifications](#packet-tracer-build-specifications)
+8. [Open the Lab](#open-the-lab)
+9. [Network Walkthrough](#network-walkthrough)
+10. [Verification Checklist](#verification-checklist)
+11. [Lab Download](#lab-download)
+12. [Folder Structure](#folder-structure)
+13. [Screenshots](#screenshots)
+14. [About the Author](#about-the-author)
+
+## Overview
+
+A Fall 2025 Computer Networks lab that connects five routing blocks in Cisco Packet Tracer. The project combines a VLSM plan for 13 labeled LANs, route redistribution, two DHCP servers, NAT, and three extended ACL scenarios.
+
+[![Complete reference topology](assets/screenshots/01-reference-topology.png)](assets/diagrams/reference-topology.png)
+
+## What's Inside
+
+| Resource | Open |
+| --- | --- |
+| Main campus lab | [campus-network-dhcp-acl-nat.pkt](packet-tracer/campus-network-dhcp-acl-nat.pkt) |
+| Build descriptions | [README.md](packet-tracer/README.md) |
+| Project brief | [project-brief.pdf](docs/coursework/project-brief.pdf) |
+| Evaluation rubric | [project-rubric.pdf](docs/coursework/project-rubric.pdf) |
+| Source folder coverage | [source-inventory.md](docs/source-inventory.md) |
+| Original IP address sheet | [project-ip-addresses.pdf](docs/coursework/project-ip-addresses.pdf) |
+| Assignment inputs | [assignment.md](docs/addressing/assignment.md) |
+| Subnet plan (Word) | [subnet-plan.docx](docs/addressing/subnet-plan.docx) |
+| Subnet plan (CSV) | [subnets.csv](docs/addressing/subnets.csv) |
+| Reference topology | [reference-topology.png](assets/diagrams/reference-topology.png) |
+| VLSM diagram (SVG) | [vlsm-tree.svg](assets/diagrams/vlsm-tree.svg) |
+| VLSM diagram (PNG) | [vlsm-tree.png](assets/diagrams/vlsm-tree.png) |
+| Detailed address map | [address-map.png](assets/diagrams/address-map.png) |
+| Step-by-step lab checks | [lab-checklist.md](docs/verification/lab-checklist.md) |
+| Original CLI notes | [original-cli-notes.txt](docs/verification/original-cli-notes.txt) |
+| File provenance | [source-inventory.md](docs/source-inventory.md) |
 
-## Features
-
-- Original and modified Packet Tracer files: `E_22I-2327.pkt`, `E_22I-2327_Modified.pkt`, zip backup.
-- VLSM documentation trail (`VLSM and IP planning.pdf` and `_new` / `_new_1` revisions) plus `Project IP Addresses.pdf`.
-- Topology PNG, mermaid SVG/PNG exports (2025-12-07 and 2025-12-09).
-- Multi-protocol routing: OSPF process **1**, EIGRP AS **11**, RIP.
-- Mutual redistribution snippets with EIGRP composite metric `10000 100 255 1 1500`.
-- NAT verification (`translations` / `statistics` / `running-config | section nat`).
-- Three sample extended ACLs (101, 102, 103) on FastEthernet0/0 inbound.
-- DHCP relay examples: `39.5.208.62` and `39.5.209.42`.
+## Addressing and VLSM
 
----
+The assigned address 39.54.43.32/8 belongs to 39.0.0.0/8. The plan allocates the largest host requirements first. Each subnet has at least 2^h − 2 usable addresses for h host bits. For example, Network I needs 8 usable addresses and gets 39.5.206.0/28 with 14 usable. This table covers the labeled LANs. Transit links and server segments are documented in the address map.
 
-## Architecture
-
-```text
- Network A ── ACL 103 in ── Router 0 ──► TFTP  39.5.209.10
- Network E ── ACL 102 in ── Router 2 ──► Data  39.5.208.74
- Network L ── ACL 101 in ── Router 19 ──► Web  39.5.206.30
+| Net | Network Address | Prefix | Mask | 1st Usable | Last Usable | Broadcast | Req Hosts | Max Hosts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 39.0.0.0 | /15 | 255.254.0.0 | 39.0.0.1 | 39.1.255.254 | 39.1.255.255 | 112032 | 131070 |
+| F | 39.2.0.0 | /15 | 255.254.0.0 | 39.2.0.1 | 39.3.255.254 | 39.3.255.255 | 111176 | 131070 |
+| E | 39.4.0.0 | /16 | 255.255.0.0 | 39.4.0.1 | 39.4.255.254 | 39.4.255.255 | 54856 | 65534 |
+| B | 39.5.0.0 | /18 | 255.255.192.0 | 39.5.0.1 | 39.5.63.254 | 39.5.63.255 | 13074 | 16382 |
+| L | 39.5.64.0 | /18 | 255.255.192.0 | 39.5.64.1 | 39.5.127.254 | 39.5.127.255 | 10832 | 16382 |
+| M | 39.5.128.0 | /19 | 255.255.224.0 | 39.5.128.1 | 39.5.159.254 | 39.5.159.255 | 6363 | 8190 |
+| C | 39.5.160.0 | /20 | 255.255.240.0 | 39.5.160.1 | 39.5.175.254 | 39.5.175.255 | 2832 | 4094 |
+| D | 39.5.176.0 | /21 | 255.255.248.0 | 39.5.176.1 | 39.5.183.254 | 39.5.183.255 | 1758 | 2046 |
+| G | 39.5.184.0 | /21 | 255.255.248.0 | 39.5.184.1 | 39.5.191.254 | 39.5.191.255 | 1331 | 2046 |
+| N | 39.5.192.0 | /21 | 255.255.248.0 | 39.5.192.1 | 39.5.199.254 | 39.5.199.255 | 1070 | 2046 |
+| H | 39.5.200.0 | /22 | 255.255.252.0 | 39.5.200.1 | 39.5.203.254 | 39.5.203.255 | 744 | 1022 |
+| J | 39.5.204.0 | /23 | 255.255.254.0 | 39.5.204.1 | 39.5.205.254 | 39.5.205.255 | 356 | 510 |
+| I | 39.5.206.0 | /28 | 255.255.255.240 | 39.5.206.1 | 39.5.206.14 | 39.5.206.15 | 8 | 14 |
 
-          OSPF 1 ◄──redistribute──► EIGRP 11
-                    RIP domains as required
-          NAT at Internet/edge (verify with show ip nat *)
-          DHCP servers at helper targets; ipconfig on PCs
-```
-
-Exact router-to-router cabling is in `Project Topology.png` and the `.pkt` file; this README records **every command and ACE** from `qwerty.txt`.
+## Routing and Redistribution
 
----
-
-## IP plan and ACL map (39.x)
+The assignment places OSPF, EIGRP, and RIP in separate routing blocks. Border routers exchange routes between these blocks. Check routes and traffic in both directions across each boundary. The original Router 1 example uses OSPF process 1 and the EIGRP seed metric 10000 100 255 1 1500.
 
-All documented filters sit in **39.0.0.0/8-style** lab space (wildcard `0.1.255.255` on ACL 103 covers a /15-sized chunk of `39.0.0.0`).
-
-| Role | Address | Notes |
-|------|---------|--------|
-| TFTP server | `39.5.209.10` | Denied from Network A aggregate toward this host |
-| Data server | `39.5.208.74` | Denied from host `39.4.0.2` (a PC in E) |
-| Web server | `39.5.206.30` | Denied from host `39.5.64.10` (a PC in L) |
-| Helper (first note) | `39.5.208.62` | `ip helper-address` on LAN interface |
-| Helper (Fa0/0 note) | `39.5.209.42` | Alternate/additional DHCP server |
-| Network A source | `39.0.0.0 0.1.255.255` | Wildcard in ACL 103 |
-| Network E host | `39.4.0.2` | ACL 102 |
-| Network L host | `39.5.64.10` | ACL 101 |
+| Block | Routing protocol | DHCP source |
+| --- | --- | --- |
+| Upper left | OSPF area 1 | DHCP 2 |
+| Upper middle | EIGRP AS 11 | DHCP 2 |
+| Upper right | RIP | DHCP 2 |
+| Lower left | RIP | DHCP 1 |
+| Lower right | OSPF area 2 | DHCP 1 |
 
-**ACL 103 — Router 0 (Network A → TFTP)**
+### Redistribution boundaries
 
-```text
-access-list 103 deny ip 39.0.0.0 0.1.255.255 host 39.5.209.10
-access-list 103 permit ip any any
-interface FastEthernet0/0   ! toward Network A
- ip access-group 103 in
-```
+| Router | Side one | Side two |
+| --- | --- | --- |
+| Router 1 | OSPF area 1 | EIGRP 11 |
+| Router 2 | EIGRP 11 | RIP |
+| Router 3 | OSPF area 1 | RIP |
+| Router 4 | OSPF area 1 | OSPF area 2 |
 
-**ACL 102 — Router 2 (one PC in E → data server)**
+## DHCP NAT and Access Controls
 
-```text
-access-list 102 deny ip host 39.4.0.2 host 39.5.208.74
-access-list 102 permit ip any any
-interface FastEthernet0/0   ! toward Network E
- ip access-group 102 in
-```
+DHCP 2 serves the upper row from the EIGRP block, while DHCP 1 serves the lower RIP and OSPF area 2 blocks. The original notes list relay targets 39.5.208.62 and 39.5.209.42. Verify the target and gateway for each client LAN in the selected build. Network G uses Router 10 for NAT. The assigned translation address in the coursework notes is 100.91.210.19.
 
-**ACL 101 — Router 19 (one PC in L → web server)**
+The lab brief treats the Web, Data, and TFTP servers as target hosts. The notes show inbound FastEthernet ACL examples with a targeted deny followed by a permit for other IP traffic. Use an allowed source as a control and inspect the matched rule counter.
 
-```text
-access-list 101 deny ip host 39.5.64.10 host 39.5.206.30
-access-list 101 permit ip any any
-interface FastEthernet0/0   ! toward Network L
- ip access-group 101 in
-```
+| ACL | Router in notes | Denied source | Destination |
+| --- | --- | --- | --- |
+| 103 | Router 0 | Network A / 39.0.0.0/15 | TFTP / 39.5.209.10 |
+| 102 | Router 2 | Network E PC / 39.4.0.2 | Data / 39.5.208.74 |
+| 101 | Router 19 | Network L PC / 39.5.64.10 | Web / 39.5.206.30 |
 
-Each ACE pair is **deny specific + permit any any**. Proof commands: `show access-lists` and `show running-config interface FastEthernet0/0`.
+## Packet Tracer Build Specifications
 
----
+The main build has 82 devices and 79 links, route redistribution, ACLs 101–103, Network G NAT and both DHCP servers enabled with 13 named LAN pools. Saved configuration identifies it as the most complete of the three. Live rubric checks remain outstanding.
 
-## All commands from `qwerty.txt`
+| Build | Filename | Devices | Links | Saved configuration |
+| --- | --- | ---: | ---: | --- |
+| Main lab | `campus-network-dhcp-acl-nat.pkt` | 82 | 79 | Redistribution, ACLs 101–103, Network G NAT, and both DHCP servers enabled with 13 named LAN pools. |
+| Pre-DHCP snapshot | [`routing-acl-nat-before-dhcp.pkt`](packet-tracer/history/routing-acl-nat-before-dhcp.pkt) | 82 | 79 | Mutual redistribution, ACLs 101–103 and Network G NAT. Both DHCP servers disabled. Router25 uses a RIP-to-EIGRP seed delay of 10 rather than 0. |
+| Early submission snapshot | [`submission-routing-and-nat-draft.pkt`](packet-tracer/history/submission-routing-and-nat-draft.pkt) | 78 | 69 | Earlier submission ZIP snapshot. OSPF, EIGRP, RIP and Network G NAT are present. Four boundary routers, mutual redistribution, ACLs 101–103 and enabled DHCP are absent. |
 
-Grouped as in the source file (separators `====`). Angle brackets are placeholders.
+The two earlier snapshots are available under Packet Tracer History. See the [configuration comparison](docs/verification/build-comparison.md) for the rubric differences.
 
-### Interface, neighbors, protocols, NAT (block 1)
+## Open the Lab
 
-```text
-show ip interface brief
-show ip ospf neighbor
-show ip eigrp neighbors
-show ip protocols
-show ip route rip
-show ip route
-show ip nat translations
-show ip nat statistics
-redistribute ospf 1 metric 10000 100 255 1 1500
-show access-lists
-```
+1. Use Cisco Packet Tracer 8.2.2 or later, as required by the project brief.
+2. Open campus-network-dhcp-acl-nat.pkt first. The two older builds are cataloged below.
+3. Allow initial link and protocol convergence in Realtime mode. Inspect interfaces and local routes before testing a remote path.
+4. Test one item at a time. Use Simulation mode to follow a failing packet, and keep a separate copy if you change settings.
 
-The `redistribute ospf 1 metric …` line is an **EIGRP** redistribution statement (bandwidth 10000, delay 100, reliability 255, load 1, MTU 1500) used when injecting OSPF into EIGRP.
+[Download the main topology](packet-tracer/campus-network-dhcp-acl-nat.pkt) · [Compare available builds](packet-tracer/README.md)
 
-### OSPF-focused
+## Network Walkthrough
 
-```text
-show ip protocols
-show ip ospf
-show ip ospf neighbor
-show ip route ospf
-```
+### Addressing a host
 
-(Repeated a second time in the file for a second OSPF router.)
+The 13 labeled LANs use masks from /15 through /28. For a LAN with a static host, choose an unused address in its usable range and use the attached router interface as its gateway. The original addressing plan gives Router0–Server0 as a separate /30 example: router 39.5.206.17, server 39.5.206.18, broadcast 39.5.206.19.
 
-### EIGRP-focused
+### Tracing a route between blocks
 
-```text
-show ip protocols
-show ip eigrp neighbors
-show ip route eigrp
-```
+Look for local routes first, then check a remote LAN prefix at the boundary. The saved configuration uses Router24 for OSPF/EIGRP, Router25 for EIGRP/RIP, and Router26 for OSPF/RIP. Router27 connects OSPF area 1 to area 0, and Router20 connects area 2 to area 0.
 
-### RIP-focused
+### Following a DHCP request
 
-```text
-show ip protocols
-show ip rip database
-show ip route rip
-```
+Start on the client-facing interface. Check the relay address, the route to the DHCP server, and the pool for that LAN. Compare the lease address, mask, and gateway with the VLSM table. The saved build has 13 named LAN pools across DHCP 1 and DHCP 2.
 
-### Running-config slices and mutual redistribution
+### Checking the Network G NAT path
 
-```text
-show running-config | section router ospf
-show running-config | section router eigrp
-show ip route
+Network G uses 39.5.184.0/21. The saved build uses 39.5.184.1 as its gateway and 100.91.210.19 as its NAT pool address. Generate traffic across the inside and outside interfaces, then inspect translations while traffic is active. The NAT configuration is on Router5 in this build. The rubric names Router10.
 
-router ospf 1
- redistribute eigrp 11 subnets
+### Proving an ACL is doing the blocking
 
-router eigrp 11
- redistribute ospf 1 metric 10000 100 255 1 1500
-```
+Test the documented denied pair and an allowed source to the same destination. Check that the deny rule counter increases for the first test. An unreachable server alone cannot distinguish an ACL deny from a routing problem.
 
-OSPF process **1** takes EIGRP AS **11** with `subnets` (classless). EIGRP 11 takes OSPF 1 with the five-part default-like metric above.
+### Reading the project evidence
 
-### DHCP helper (generic LAN)
+The reference topology and address maps show the intended design. The build comparison records findings from saved configurations. Live adjacency, lease renewal, translation and allow/deny results still need to be recorded in Packet Tracer.
 
-```text
-show running-config interface <LAN-interface>
-ip helper-address 39.5.208.62
-ipconfig
-```
+[Saved build comparison](docs/verification/build-comparison.md) · [Original IOS notes](docs/verification/original-cli-notes.txt)
 
-`ipconfig` is for **Windows PCs** in Packet Tracer, not IOS.
+## Verification Checklist
 
-### Helper on FastEthernet0/0
+| Check | Command | Expected observation |
+| --- | --- | --- |
+| Interfaces | show ip interface brief | Confirm intended links have addresses and are up. |
+| OSPF | show ip ospf neighbor | Check adjacencies inside the assigned domain. |
+| EIGRP | show ip eigrp neighbors | Check AS 11 neighbors on relevant links. |
+| RIP | show ip rip database | Check learned prefixes and compare with the route table. |
+| Redistribution | show ip protocols / show ip route | Check a remote LAN prefix in each direction, then test reachability. |
+| DHCP relay | ipconfig | Renew or request a lease and compare the IP, mask, and gateway with the subnet plan. |
+| NAT | show ip nat translations | Generate traffic from Network G and check for a matching translation on Router 10. |
+| ACLs | show access-lists | Try each documented deny pair, then an allowed control pair. Check the relevant counters. |
 
-```text
-show running-config interface FastEthernet0/0
-ip helper-address 39.5.209.42
-```
+These are verification steps and expected observations. The gallery includes the supplied diagrams, extracted document pages, and command references. Live forwarding results require opening and running the simulation.
 
-### Addressing sanity
+## Lab Download
 
-```text
-show ip interface brief
-ipconfig
-```
+Download [campus-network-dhcp-acl-nat.pkt](packet-tracer/campus-network-dhcp-acl-nat.pkt) and open it in Packet Tracer.
 
-### NAT + ACL 1
+## Folder Structure
 
-```text
-show running-config | section nat
-show access-lists 1
-show ip nat statistics
-show ip nat translations
-```
-
-ACL **1** here is the typical **standard** list used as a NAT pool match (`access-list 1 permit …`), distinct from extended 101–103.
-
-### Per-ACL proof (end of file)
-
-```text
-show access-lists
-show running-config interface FastEthernet0/0   (or correct interface)
-```
-
----
-
-## File-by-file
-
-| Path | Description |
-|------|-------------|
-| `CNET_PROJECT/E_22I-2327.pkt` | Base Packet Tracer topology |
-| `CNET_PROJECT/E_22I-2327_Modified.pkt` | Modified / graded variant |
-| `CNET_PROJECT/E_22I-2327.zip` | Archive of the project |
-| `CNET_PROJECT/qwerty.txt` | Command + ACL + helper checklist (fully transcribed above) |
-| `CNET_PROJECT/Project Description.pdf` | Spec |
-| `CNET_PROJECT/Project IP Addresses.pdf` | Address spreadsheet/PDF |
-| `CNET_PROJECT/Project Topology.png` | Topology drawing |
-| `CNET_PROJECT/Project_Rubric.pdf` | Grading rubric |
-| `CNET_PROJECT/VLSM and IP planning.pdf` | First VLSM pass |
-| `CNET_PROJECT/VLSM and IP planning_new.pdf` | Revised plan |
-| `CNET_PROJECT/VLSM and IP planning_new_1.pdf` | Further revision |
-| `CNET_PROJECT/Net.docx` | Written report |
-| `CNET_PROJECT/mermaid-diagram-2025-12-07-032403.svg` | Diagram export |
-| `CNET_PROJECT/mermaid-diagram-2025-12-07-032412.png` | PNG of same day |
-| `CNET_PROJECT/mermaid-diagram-2025-12-09-053746.png` | Later diagram |
-
----
-
-## Inputs and outputs
-
-| I/O | Detail |
-|-----|--------|
-| In | Device CLI in Packet Tracer; PC `ipconfig` / `ipconfig /renew` |
-| Out | Routing tables, neighbor adjacencies, NAT translation table, ACL hit counts, DHCP leases |
-| Config in | OSPF 1, EIGRP 11, RIP, `ip nat`, ACLs 1/101/102/103, helper-address |
-
----
-
-## Tech stack
-
-Cisco Packet Tracer · IOS-like CLI (router/switch) · OSPFv2 · EIGRP · RIP · NAT · extended IP ACLs · DHCP relay · VLSM · Windows PC command `ipconfig`.
-
----
-
-## Repository structure
-
-```text
+~~~text
 CiscoPacket_Topology/
-└── CNET_PROJECT/
-    ├── E_22I-2327.pkt
-    ├── E_22I-2327_Modified.pkt
-    ├── E_22I-2327.zip
-    ├── qwerty.txt
-    ├── Project Description.pdf
-    ├── Project IP Addresses.pdf
-    ├── Project Topology.png
-    ├── Project_Rubric.pdf
-    ├── VLSM and IP planning.pdf
-    ├── VLSM and IP planning_new.pdf
-    ├── VLSM and IP planning_new_1.pdf
-    ├── Net.docx
-    └── mermaid-diagram-*.svg | *.png
-```
+├── packet-tracer/         Main campus lab, build guide, and history/
+├── docs/
+│   ├── addressing/        Assignment row, subnet CSV, original Word plan
+│   ├── coursework/        Fall 2025 brief and evaluation rubric
+│   ├── verification/       Original IOS command notes
+│   └── source-inventory.md
+├── assets/
+│   ├── diagrams/           Reference topology and addressing diagrams
+│   ├── screenshots/        24 consistent project captures
+│   ├── badges/             Local badges for the README and webpage
+│   ├── css/
+│   └── js/
+├── index.html              GitHub Pages entry point
+└── README.md
+~~~
 
----
+## Screenshots
 
-## Build and run
+All 24 previews use a consistent **16:10** frame and link to the full **1440 × 900** captures. Tables and configuration examples highlight the values needed for each check. Choose a number to jump to its caption, then select the image to inspect the full resolution.
 
-1. Install **Cisco Packet Tracer** (version that can open these `.pkt` files).
-2. Open `E_22I-2327_Modified.pkt` (or the base file).
-3. Power on devices; wait for OSPF/EIGRP adjacency.
-4. Run the `show` sequence from `qwerty.txt` on each relevant router.
-5. On PCs: `ipconfig` and ping servers that should work; confirm ACL-denied pairs fail.
-6. Cross-check interface IPs against `Project IP Addresses.pdf` and the latest VLSM PDF.
+| Topic | Captures |
+| --- | --- |
+| Topology | [01](#complete-reference-topology) · [02](#ospf-area-1-block) · [03](#eigrp-as-11-block) · [04](#upper-rip-block) · [05](#lower-rip-block) · [06](#ospf-area-2-block) · [07](#routing-boundaries-across-the-top-row) |
+| VLSM and addressing | [08](#vlsm-allocation-tree) · [09](#lan-wan-and-server-address-map) · [10](#larger-labeled-lans) · [11](#mid-size-labeled-lans) · [12](#smaller-labeled-lans) · [13](#vlsm-calculation-for-network-i) |
+| Routing | [14](#routing-protocol-map) · [15](#redistribution-boundary-routers) · [16](#routing-verification-commands) |
+| DHCP, NAT, and ACLs | [17](#dhcp-placement-and-relay-checks) · [18](#router-10-nat-checks) · [19](#acl-103-for-the-tftp-host) · [20](#acl-102-for-the-data-host) · [21](#acl-101-for-the-web-host) |
+| Coursework and builds | [22](#project-brief-and-routing-requirements) · [23](#evaluation-rubric) · [24](#packet-tracer-build-inventory) |
 
----
+### Complete reference topology
 
-## Usage
+[![Complete reference topology](assets/thumbs/01-reference-topology.webp)](assets/screenshots/01-reference-topology.png)
 
-**Demo order**
+The supplied topology shows the five routing blocks and shared routers.
 
-1. `show ip interface brief` on every router — no `down/down` surprises.
-2. `show ip ospf neighbor` / `show ip eigrp neighbors` / `show ip protocols`.
-3. `show ip route` — OSPF, EIGRP, RIP, and redistributed entries.
-4. `show ip nat translations` and `show ip nat statistics`.
-5. `show access-lists` — increment matches on the deny ACEs by pinging the blocked pairs.
-6. `show running-config interface FastEthernet0/0` — helper-address present.
-7. Screenshot neighbor tables and NAT for `Net.docx`.
+### OSPF area 1 block
 
-**After changing redistribution**, always re-check `show ip route` on both border routers (loops and missing subnets are the usual failure).
+[![OSPF area 1 block](assets/thumbs/02-ospf-area-1.webp)](assets/screenshots/02-ospf-area-1.png)
 
----
+Enlarged detail of the supplied reference topology.
 
-## Constants
+### EIGRP AS 11 block
 
-| Name | Value |
-|------|-------|
-| OSPF process | 1 |
-| EIGRP AS | 11 |
-| EIGRP redistribute metric | 10000 100 255 1 1500 |
-| Extended ACLs | 101, 102, 103 |
-| NAT ACL (standard) | 1 |
-| Typical LAN iface in notes | FastEthernet0/0 |
-| TFTP | 39.5.209.10 |
-| Data server | 39.5.208.74 |
-| Web server | 39.5.206.30 |
-| Helpers | 39.5.208.62, 39.5.209.42 |
-| File prefix | E_22I-2327 |
+[![EIGRP AS 11 block](assets/thumbs/03-eigrp-11.webp)](assets/screenshots/03-eigrp-11.png)
 
----
+Enlarged detail of the supplied reference topology.
 
-## Limitations
+### Upper RIP block
 
-- `qwerty.txt` mixes **show** commands and **config** snippets; paste config only in config mode.
-- Helper addresses appear twice with **different** targets — confirm which DHCP server each LAN uses in the `.pkt`.
-- ACL interface `FastEthernet0/0` may not match every router; use the “or correct interface” note.
-- Packet Tracer IOS is a subset of real IOS; some `include` filters may differ.
-- `.pkt` files are binary — Git diffs are opaque; keep `qwerty.txt` in sync when ACLs change.
+[![Upper RIP block](assets/thumbs/04-upper-rip.webp)](assets/screenshots/04-upper-rip.png)
 
----
+Enlarged detail of the supplied reference topology.
 
-## Extending
+### Lower RIP block
 
-- IPv6 dual-stack parallel to 39.x.
-- Failure matrix: `shutdown` a link, time OSPF/EIGRP reconvergence.
-- Export a Packet Tracer Activity File for peer grading.
-- Document NAT inside/outside interfaces next to ACL 1.
-- Add a one-page mermaid legend that lists every 39.x subnet from the latest VLSM PDF.
+[![Lower RIP block](assets/thumbs/05-lower-rip.webp)](assets/screenshots/05-lower-rip.png)
 
----
+Enlarged detail of the supplied reference topology.
 
-## Author
+### OSPF area 2 block
 
-**Mohammad Rohaan**  
-Student ID: **22I-2327**  
-GitHub: [rohaan2802](https://github.com/rohaan2802)
+[![OSPF area 2 block](assets/thumbs/06-ospf-area-2.webp)](assets/screenshots/06-ospf-area-2.png)
+
+Enlarged detail of the supplied reference topology.
+
+### Routing boundaries across the top row
+
+[![Routing boundaries across the top row](assets/thumbs/07-routing-boundaries.webp)](assets/screenshots/07-routing-boundaries.png)
+
+Enlarged detail of the supplied reference topology.
+
+### VLSM allocation tree
+
+[![VLSM allocation tree](assets/thumbs/08-vlsm-tree.webp)](assets/screenshots/08-vlsm-tree.png)
+
+Original project diagram shown in full within the frame.
+
+### LAN, WAN and server address map
+
+[![LAN, WAN and server address map](assets/thumbs/09-address-map.webp)](assets/screenshots/09-address-map.png)
+
+Original project diagram shown in full within the frame.
+
+### Larger labeled LANs
+
+[![Larger labeled LANs](assets/thumbs/10-large-lans.webp)](assets/screenshots/10-large-lans.png)
+
+Address and capacity values from the original subnet plan.
+
+### Mid-size labeled LANs
+
+[![Mid-size labeled LANs](assets/thumbs/11-middle-lans.webp)](assets/screenshots/11-middle-lans.png)
+
+Address and capacity values from the original subnet plan.
+
+### Smaller labeled LANs
+
+[![Smaller labeled LANs](assets/thumbs/12-small-lans.webp)](assets/screenshots/12-small-lans.png)
+
+Address and capacity values from the original subnet plan.
+
+### VLSM calculation for Network I
+
+[![VLSM calculation for Network I](assets/thumbs/13-vlsm-example.webp)](assets/screenshots/13-vlsm-example.png)
+
+The 8-host requirement fits in a /28. The next free block begins at 39.5.206.16.
+
+### Routing protocol map
+
+[![Routing protocol map](assets/thumbs/14-domains.webp)](assets/screenshots/14-domains.png)
+
+Protocol placement specified by the lab brief.
+
+### Redistribution boundary routers
+
+[![Redistribution boundary routers](assets/thumbs/15-redistribution.webp)](assets/screenshots/15-redistribution.png)
+
+Routing boundaries from the saved configuration.
+
+### Routing verification commands
+
+[![Routing verification commands](assets/thumbs/16-routing-checks.webp)](assets/screenshots/16-routing-checks.png)
+
+Command reference from the project notes.
+
+### DHCP placement and relay checks
+
+[![DHCP placement and relay checks](assets/thumbs/17-dhcp.webp)](assets/screenshots/17-dhcp.png)
+
+The coursework splits client allocation by row. Check helper placement on the selected build.
+
+### Network G NAT path
+
+[![Network G NAT path](assets/thumbs/18-nat.webp)](assets/screenshots/18-nat.png)
+
+Saved NAT settings for Network G, plus the command for checking live translations.
+
+### ACL 103 for the TFTP host
+
+[![ACL 103 for the TFTP host](assets/thumbs/19-acl-103.webp)](assets/screenshots/19-acl-103.png)
+
+Example from the original notes for Router 0. The last rule permits other IP traffic.
+
+### ACL 102 for the Data host
+
+[![ACL 102 for the Data host](assets/thumbs/20-acl-102.webp)](assets/screenshots/20-acl-102.png)
+
+Example from the original notes for Router 2. The last rule permits other IP traffic.
+
+### ACL 101 for the Web host
+
+[![ACL 101 for the Web host](assets/thumbs/21-acl-101.webp)](assets/screenshots/21-acl-101.png)
+
+Example from the original notes for Router 19. The last rule permits other IP traffic.
+
+### Project brief and routing requirements
+
+[![Project brief and routing requirements](assets/thumbs/22-project-brief.webp)](assets/screenshots/22-project-brief.png)
+
+Summary of the supplied course document. Open the source PDF for the full text.
+
+### Evaluation rubric
+
+[![Evaluation rubric](assets/thumbs/23-evaluation-rubric.webp)](assets/screenshots/23-evaluation-rubric.png)
+
+Summary of the supplied course document. Open the source PDF for the full text.
+
+### Packet Tracer build inventory
+
+[![Packet Tracer build inventory](assets/thumbs/24-packet-tracer-builds.webp)](assets/screenshots/24-packet-tracer-builds.png)
+
+Main download and two historical snapshots compared by role.
+
+## About the Author
+
+I’m Mohammad Rohaan, a computer science student and the author of this Fall 2025 Computer Networks project (CL-3001, Section E). I used Cisco Packet Tracer to work through subnet planning, routing between protocol domains, and verification of DHCP, NAT, and access policies.
+
+[GitHub profile](https://github.com/rohaan2802)
+
+The brief, reference topology, and rubric are the supplied course materials.
